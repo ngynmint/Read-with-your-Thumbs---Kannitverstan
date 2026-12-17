@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de" class="blaettern">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3eee3">
+  <title>Kannitverstan - 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="erzaehlung">
+
+    <section class="schritt" data-schritt="1">
+      <p class="satz">Der Mensch hat wohl täglich Gelegenheit, in Emmendingen und Gundelfingen so gut als in Amsterdam,</p>
+    </section>
+
+    <section class="schritt" data-schritt="2">
+      <p class="satz">Betrachtungen über den Zustand aller irdischen Dinge anzustellen, wenn er will,</p>
+    </section>
+
+    <section class="schritt" data-schritt="3">
+      <p class="satz">und zufrieden zu werden mit seinem Schicksal,</p>
+    </section>
+
+    <section class="schritt" data-schritt="4">
+      <p class="satz">wenn auch nicht viel gebratene Tauben für ihn in der Luft herumfliegen.</p>
+    </section>
+
+    <section class="schritt" data-schritt="5">
+      <p class="satz">Aber auf dem seltsamsten Umweg kam einst ein deutscher Handwerksbursche in Amsterdam durch den Irrtum zur Wahrheit und zu ihrer Erkenntnis.</p>
+    </section>
+
+    <section class="schritt" data-schritt="6" data-szene="hafen">
+      <p class="satz">Denn als er in diese große und reiche Handelsstadt, voll prächtiger Häuser,</p>
+    </section>
+
+    <section class="schritt" data-schritt="7" data-szene="hafen">
+      <p class="satz">wogender Schiffe und geschäftiger Menschen gekommen war,</p>
+    </section>
+
+    <section class="schritt" data-schritt="8" data-szene="haus">
+      <p class="satz">fiel ihm sogleich ein großes und schönes Haus in die Augen,</p>
+    </section>
+
+    <section class="schritt" data-schritt="9" data-szene="haus">
+      <p class="satz">wie er auf seiner ganzen Wanderschaft von Tuttlingen bis nach Amsterdam noch keines erlebt hatte.</p>
+    </section>
+
+    <section class="schritt" data-schritt="10" data-szene="haus">
+      <p class="satz">Lange betrachtete er mit Verwunderung dies kostbare Gebäude,</p>
+    </section>
+
+    <section class="schritt" data-schritt="11" data-szene="bau" data-bauteil="kamine">
+      <p class="satz">die sechs Kamine auf dem Dach,</p>
+    </section>
+
+    <section class="schritt" data-schritt="12" data-szene="bau" data-bauteil="gesimse">
+      <p class="satz">die schönen Gesimse</p>
+    </section>
+
+    <section class="schritt" data-schritt="13" data-szene="bau" data-bauteil="fenster">
+      <p class="satz">und die hohen Fenster, größer als an des Vaters Haus daheim die Tür.</p>
+    </section>
+
+  </main>
+
+  <div class="hinweis">scroll ↓</div>
+
+  <script>
+    const schritte = document.querySelectorAll(".schritt");
+    const hinweis = document.querySelector(".hinweis");
+
+    const beobachter = new IntersectionObserver((eintraege) => {
+      for (const e of eintraege) {
+        e.target.classList.toggle("aktiv", e.isIntersecting);
+        if (e.isIntersecting && e.target.dataset.schritt !== "1") {
+          hinweis.classList.add("weg");
+        }
+      }
+    }, { threshold: 0.6 });
+
+    schritte.forEach((s) => beobachter.observe(s));
+  </script>
+</body>
+</html>

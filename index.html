@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kannitverstan</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;   /* neu */
+            justify-content: center;
+            align-items: center;
+            text-align: center;       /* neu */
+        }
+
+        h1 {
+            margin: 0;
+        }
+        p {
+            margin: 0 0 24px;
+        }
+
+        .buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: min(320px, 80vw);
+        }
+
+        .buttons a {
+        display: block;
+        padding: 18px 24px;
+        background: #f1cdcd;
+        color: #000;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 22px;          /* Fallback */
+        corner-shape: squircle;       /* echter Apple-Squircle, wo unterstützt */
+        }
+    </style>
+</head>
+<body>
+    <h1>Read with your Thumbs</h1>
+    <p>Kannitverstan - Johann Peter Hebel</p>
+    <div class="buttons">
+        <a href="abschnitte/01.html">Abschnitt 1</a>
+        <a href="#">Abschnitt 2</a>
+        <a href="#">Abschnitt 3</a>
+        <a href="#">Abschnitt 4</a>
+        <a href="#">Abschnitt 5</a>
+        <a href="#">Abschnitt 6</a>
+        <a href="#">Abschnitt 7</a>
+    </div>
+</body>
+</html>

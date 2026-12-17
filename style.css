@@ -1,0 +1,131 @@
+:root {
+  --papier: #f3eee3;
+  --papier-dunkel: #e6dfcf;
+  --tinte: #2a2622;
+  --tinte-blass: rgba(42, 38, 34, 0.45);
+  --schrift: "EB Garamond", "Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--papier);
+  color: var(--tinte);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: var(--schrift);
+  font-size: clamp(19px, 5.2vw, 24px);
+  line-height: 1.45;
+  font-variant-ligatures: common-ligatures;
+  font-feature-settings: "kern", "liga", "onum";
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, var(--papier-dunkel) 130%),
+    var(--papier);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.40  0 0 0 0 0.32  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.04' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.48  0 0 0 0 0.36  0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+}
+
+::selection {
+  background: rgba(42, 38, 34, 0.15);
+}
+
+.erzaehlung {
+  position: relative;
+}
+
+.schritt {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12vh 9vw;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.satz {
+  margin: 0;
+  max-width: 21em;
+  text-align: center;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(0.6em);
+  filter: blur(2px);
+  transition:
+    opacity 900ms ease,
+    transform 900ms ease,
+    filter 900ms ease;
+}
+
+.schritt.aktiv .satz {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+html.blaettern {
+  scroll-snap-type: y mandatory;
+}
+
+.hinweis {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  font-size: 0.75em;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: var(--tinte-blass);
+  transition: opacity 600ms ease;
+  animation: atmen 2.4s ease-in-out infinite;
+}
+
+.hinweis.weg {
+  opacity: 0;
+}
+
+@keyframes atmen {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .satz,
+  .hinweis {
+    transition: none;
+    animation: none;
+  }
+}
