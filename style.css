@@ -100,6 +100,15 @@ html.blaettern {
   scroll-snap-type: y mandatory;
 }
 
+html {
+  scrollbar-width: none;        
+  -ms-overflow-style: none;     
+}
+
+html::-webkit-scrollbar {
+  display: none;              
+}
+
 .hinweis {
   position: fixed;
   left: 50%;
